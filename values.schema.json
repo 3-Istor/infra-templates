@@ -1160,6 +1160,11 @@
           "minimum": 0,
           "maximum": 65535
         },
+        "data": {
+          "description": "What the tools return: private (users' data, badge private_data in the CMP) or untrusted (text written by others, the default).",
+          "type": "string",
+          "enum": ["private", "untrusted"]
+        },
         "tools": {
           "type": "array",
           "uniqueItems": true,

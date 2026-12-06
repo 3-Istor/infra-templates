@@ -124,3 +124,23 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: "an agent is not an MCP server"
+
+  - it: accepts mcp.data private, which the CMP reads to badge the tools private_data
+    template: templates/mcp.yaml
+    documentSelector: {path: kind, value: Service}
+    set:
+      cnp.type: service
+      mcp: {enabled: true, data: private, tools: [list_learners]}
+    asserts:
+      - equal:
+          path: metadata.annotations["cnp.3istor.com/mcp-tools"]
+          value: list_learners
+
+  - it: refuses an mcp.data value it does not know
+    template: templates/mcp.yaml
+    set:
+      cnp.type: service
+      mcp: {enabled: true, data: secret}
+    asserts:
+      - failedTemplate:
+          errorPattern: "data"
