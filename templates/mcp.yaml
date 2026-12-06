@@ -1,6 +1,7 @@
 {{- /*
-  An MCP server of the project, registered on the AI gateway's /mcp/<project>
-  with its tools prefixed by the app name. Either an app of type mcp, which
+  An MCP server of the project, registered on the AI gateway's /mcp/<project>.
+  The gateway does not prefix tools (prefixMode Never): the server publishes
+  them as <app>__<tool> itself, the names the agents' rights allow. Either an app of type mcp, which
   kmcp runs from this chart's image values, or any app serving MCP on /mcp
   with mcp.enabled. The gateway always reaches it the same way, whatever runs
   it: Service <app>-mcp, port 80, path /mcp. Only the gateway gets in.
